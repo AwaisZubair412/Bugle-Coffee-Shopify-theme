@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "s0": {
@@ -10,6 +19,31 @@
     },
     "s2": {
       "type": "news-form",
+      "blocks": {
+        "forms_inline_ek6yj6": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "1333824",
+            "text_color": "#D6D2CF",
+            "button_background_color": "#FFDC00",
+            "button_label_color": "#171412",
+            "links_color": "#E7B529",
+            "errors_color": "#E02229",
+            "text_alignment": "left",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_ek6yj6"
+      ],
+      "custom_css": [
+        "shopify-forms-embed{--form-background-color:#100e0e;--form-text-color:#d6d2cf;--form-placeholder-color:#c5bfbb;--form-field-border:0 0 0 1px #514747;--form-field-border-radius:0px;--button-border-radius:0px;--inline-container-max-width:100%;--heading-font-size:16px;--forms-heading-font:normal 400 16px Inter,sans-serif;--button-padding:18px}"
+      ],
       "settings": {}
     }
   },
