@@ -1,0 +1,14 @@
+{%- comment -%}
+  Identify the three reference-design stories without requiring manual article
+  selections or tags. Tags are optional aliases when an article title changes.
+{%- endcomment -%}
+{%- assign title_key = article.title | handleize -%}
+{%- if article.tags contains 'heritage-name' or title_key contains 'what-is-a-bugle' or title_key == 'our-name' -%}
+  name
+{%- elsif article.tags contains 'heritage-story' or title_key contains 'founded-in-2025' or title_key == 'our-story' -%}
+  story
+{%- elsif article.tags contains 'heritage-vision' or title_key contains 'a-small-start-up-with-a-big-purpose' or title_key == 'our-vision' -%}
+  vision
+{%- else -%}
+  other
+{%- endif -%}

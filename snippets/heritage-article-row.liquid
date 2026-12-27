@@ -1,0 +1,45 @@
+{%- liquid
+  assign heading = article.title
+  assign fallback_asset = 'heritage-elk.jpg'
+  assign fallback_alt = 'Bugle Coffee heritage photograph'
+  assign frame_variant = 'name'
+  assign reverse_row = row_index | modulo: 2
+  case role
+    when 'name'
+      assign heading = 'OUR NAME'
+      assign fallback_alt = 'Bull elk in the forest'
+    when 'story'
+      assign heading = 'OUR STORY'
+      assign fallback_asset = 'heritage-story.jpg'
+      assign fallback_alt = 'Woman holding a coffee mug outdoors'
+      assign frame_variant = 'story'
+    when 'vision'
+      assign heading = 'OUR VISION'
+      assign fallback_asset = 'heritage-vision.jpg'
+      assign fallback_alt = 'Coffee being poured from a French press'
+      assign frame_variant = 'vision'
+    else
+      if reverse_row == 1
+        assign frame_variant = 'story'
+      endif
+  endcase
+  assign title_key = article.title | handleize
+  assign heading_key = heading | handleize
+  assign image_alt = fallback_alt
+  if article.image != blank
+    assign image_alt = article.title
+  endif
+-%}
+<article class="heritage-row{% if reverse_row == 1 %} reverse{% endif %}" id="heritage-article-{{ article.id }}">
+  <div class="heritage-article-text">
+    {%- if title_key != heading_key -%}
+      <div class="eyebrow">{{ article.title | escape }}</div>
+    {%- endif -%}
+    <h2 class="gold">{{ heading | escape }}</h2>
+    {%- if article.excerpt_or_content != blank -%}
+      <div class="heritage-article-copy">{{ article.excerpt_or_content }}</div>
+    {%- endif -%}
+    <a class="btn silver" href="{{ article.url }}" aria-label="Read more: {{ article.title | escape }}">READ MORE</a>
+  </div>
+  {% render 'heritage-photo-frame', article_image: article.image, fallback_asset: fallback_asset, frame_variant: frame_variant, alt_text: image_alt %}
+</article>
