@@ -273,6 +273,13 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 .news-form-shell .privacy{font:400 var(--news-form-type)/1.65 var(--body-font);margin:5.6vw 0 5.7vw}
 .news-form-shell .signup-form .btn.wide{width:calc(100% + .9vw);font:700 clamp(20px,2.44vw,37px)/1 var(--heading);min-height:4.15vw;padding:.55vw 1vw;letter-spacing:0;border:0}
 .news-form-shell .news-form-status,.news-form-shell .errors{margin:0 0 2vw;padding:1vw;border:1px solid #6e5e3c}
+/* Shopify Forms inline app: preserve the PDF section around the app without
+   overriding its internal validation, consent or success UI. */
+.news-form-shell .news-shopify-forms{width:100%;min-width:0;max-width:none;margin:0;padding:0;background:transparent;color:inherit;font:inherit;text-align:left;color-scheme:dark;accent-color:#ffdc00}
+.news-form-shell .news-shopify-forms .shopify-block{display:block;width:100%;min-width:0;max-width:none;margin:0 auto;padding:0;background:transparent;color:inherit;font:inherit}
+.news-form-shell .news-app-form-end .news-policy-links{margin-top:clamp(24px,4vw,64px)}
+.news-form-shell .news-app-form-end .privacy{margin:clamp(24px,3vw,48px) 0 0}
+.news-form-shell .news-form-setup-note{margin:0 0 24px;padding:12px 16px;border:1px dashed #a88435;color:#e8cf81;font:400 13px/1.5 var(--body-font)}
 .bugle-news-page .footer,body:has(.news-intro) .footer{background:#171210}
 
 /* V5 page 3: original photographic composition and framed artwork. */

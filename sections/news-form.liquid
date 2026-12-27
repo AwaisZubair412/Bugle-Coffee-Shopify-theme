@@ -5,6 +5,22 @@
       <h2>GET THE <span class="gold">LATEST UPDATES</span></h2>
       <p>PLEASE COMPLETE THE FORM BELOW TO RECEIVE THE UPDATES THAT INTEREST YOU.</p>
     </div>
+    {% if section.blocks.size > 0 %}
+      <div class="news-shopify-forms">
+        {% for block in section.blocks %}
+          {% render block %}
+        {% endfor %}
+      </div>
+      <div class="news-form-end news-app-form-end">
+        {% if shop.privacy_policy.url != blank or shop.terms_of_service.url != blank %}
+          <p class="news-policy-links">PLEASE REVIEW OUR {% if shop.privacy_policy.url != blank %}<a href="{{ shop.privacy_policy.url }}">PRIVACY POLICY</a>{% endif %}{% if shop.privacy_policy.url != blank and shop.terms_of_service.url != blank %} AND {% endif %}{% if shop.terms_of_service.url != blank %}<a href="{{ shop.terms_of_service.url }}">TERMS OF SERVICE</a>{% endif %}.</p>
+        {% endif %}
+        <p class="privacy">WE RESPECT YOUR PRIVACY. WE DO NOT SELL, RENT, OR LOAN ANY INFORMATION TO ANY THIRD PARTY. ANY INFORMATION YOU GIVE US IS HELD WITH THE UTMOST CARE AND SECURITY, AND WILL BE USED ONLY IN WAYS TO WHICH YOU HAVE CONSENTED.</p>
+      </div>
+    {% else %}
+    {% if request.design_mode %}
+      <p class="news-form-setup-note">Add the Shopify Forms app block and enter the ID of your active inline form. Until a block is added, this fallback sends contact emails only; it does not register marketing subscribers.</p>
+    {% endif %}
     {% form 'contact', id: 'NewsSignup', class: 'news-signup-native' %}
       <input type="hidden" name="contact[body]" value="Notification preferences signup">
       {% if form.posted_successfully? %}
@@ -58,6 +74,15 @@
         <button type="submit" class="btn yellow wide">SUBMIT</button>
       </div>
     {% endform %}
+    {% endif %}
   </div>
 </section>
-{% schema %}{"name": "News Form", "settings": [], "presets": [{"name": "News Form"}]}{% endschema %}
+{% schema %}
+{
+  "name": "News Form",
+  "settings": [],
+  "max_blocks": 1,
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "News Form" }]
+}
+{% endschema %}
