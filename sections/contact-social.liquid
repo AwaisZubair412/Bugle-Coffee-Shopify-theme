@@ -1,2 +1,40 @@
-<section class="share-section"><h2>SPREAD <span class="gold">THE CALL</span></h2><div class="share-grid">{% for block in section.blocks %}{% if block.settings.url != blank %}<a class="share-card" href="{{ block.settings.url }}" target="_blank" rel="noopener"><span>{{ block.settings.symbol }}</span>{{ block.settings.label }}</a>{% endif %}{% endfor %}<button class="share-card" data-share><span>♪</span>COPY LINK FOR TIKTOK</button><button class="share-card" data-share><span>◎</span>COPY LINK FOR INSTAGRAM</button><a class="share-card" href="https://www.facebook.com/sharer/sharer.php?u={{ canonical_url | url_encode }}" target="_blank" rel="noopener"><span>f</span>SHARE ON FACEBOOK</a><a class="share-card" href="https://twitter.com/intent/tweet?url={{ canonical_url | url_encode }}" target="_blank" rel="noopener"><span>𝕏</span>SHARE ON X</a><button class="share-card" data-share><span>▶</span>COPY LINK FOR YOUTUBE</button></div><a class="btn yellow" href="{% render 'bugle-page-url', destination: 'news' %}">GET EMAIL NOTIFICATION</a></section>
+<section class="share-section spread-call" style="--spread-photo:url('{{ 'spread-call-roastery.jpg' | asset_url }}')">
+  <h2>SPREAD <span class="gold">THE CALL</span></h2>
+  <div class="share-grid">
+    {% assign platforms = 'tiktok,instagram,facebook,x,youtube' | split: ',' %}
+    {% for platform in platforms %}
+      {% assign icon = 'reference-social-' | append: platform | append: '.png' %}
+      {% case platform %}
+        {% when 'facebook' %}
+          <a class="share-card" href="https://www.facebook.com/sharer/sharer.php?u={{ canonical_url | url_encode }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ icon | asset_url }}" alt="" width="32" height="32" loading="lazy">
+            <span class="share-label">SHARE ON FACEBOOK</span>
+          </a>
+        {% when 'x' %}
+          <a class="share-card" href="https://twitter.com/intent/tweet?url={{ canonical_url | url_encode }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ icon | asset_url }}" alt="" width="32" height="32" loading="lazy">
+            <span class="share-label">SHARE ON X</span>
+          </a>
+        {% else %}
+          <button class="share-card" type="button" data-share title="Share or copy this page link for {{ platform | capitalize }}">
+            <img src="{{ icon | asset_url }}" alt="" width="32" height="32" loading="lazy">
+            <span class="share-label" data-share-label>SHARE ON {{ platform | upcase }}</span>
+          </button>
+      {% endcase %}
+    {% endfor %}
+  </div>
+  {% if section.blocks.size > 0 %}
+    <div class="share-grid share-grid-extra">
+      {% for block in section.blocks %}
+        {% if block.settings.url != blank %}
+          <a class="share-card" href="{{ block.settings.url }}" target="_blank" rel="noopener noreferrer" {{ block.shopify_attributes }}>
+            {% if block.settings.symbol != blank %}<span class="share-custom-symbol" aria-hidden="true">{{ block.settings.symbol | escape }}</span>{% endif %}
+            <span class="share-label">{{ block.settings.label | escape }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <a class="btn yellow spread-notification" href="{% render 'bugle-page-url', destination: 'news' %}">GET EMAIL NOTIFICATION</a>
+</section>
 {% schema %}{"name": "Contact Social", "settings": [], "presets": [{"name": "Contact Social"}], "blocks": [{"type": "social", "name": "Social profile", "settings": [{"type": "text", "id": "label", "label": "Display label"}, {"type": "text", "id": "symbol", "label": "Symbol"}, {"type": "url", "id": "url", "label": "Social URL"}]}]}{% endschema %}

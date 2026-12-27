@@ -427,3 +427,29 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
  .bugle-cart-column-head{display:none}.bugle-cart-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px 14px}.bugle-cart-item-product{grid-column:1/-1;gap:14px}.bugle-cart-image{flex-basis:88px}.bugle-cart-product-name{font-size:24px}
  .bugle-cart-quantity,.bugle-cart-line-total{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.bugle-cart-line-total{align-items:flex-end;text-align:right;justify-content:center;font-size:15px}.bugle-cart-mobile-label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b7b0a9}.bugle-cart-update{padding:14px}.bugle-cart-update .btn{width:100%}.bugle-cart-summary{padding:22px}
 }
+
+/* Spread the Call — Contact page V5 artwork and layout. */
+.spread-call.share-section{background-color:#100e0d;background-image:linear-gradient(180deg,rgba(15,12,11,.33),rgba(15,12,11,.40)),var(--spread-photo);background-position:center;background-size:cover;background-repeat:no-repeat;padding:7.5vw 11% 5.7vw;text-align:center}
+.spread-call h2{font-family:var(--heading);font-weight:700;font-size:clamp(36px,5.32vw,82px);line-height:1.03;letter-spacing:.02em;margin:0 0 3.45vw}
+.spread-call .share-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.15vw;margin:0 auto 2.8vw;width:100%}
+.spread-call .share-grid:empty{display:none}
+.spread-call .share-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85vw;min-width:0;min-height:7.85vw;padding:1vw .45vw;border:1px solid rgba(220,210,200,.075);border-radius:0;background:rgba(13,11,10,.61);color:#f5f3f0;text-decoration:none;font:700 clamp(6px,.76vw,12px)/1.2 var(--body-font);text-align:center;transition:background-color .18s,border-color .18s}
+.spread-call .share-card img{width:clamp(16px,2.15vw,34px);height:clamp(16px,2.15vw,34px);object-fit:contain;display:block}
+.spread-call .share-card .share-label{display:block;color:inherit;font:inherit;margin:0;letter-spacing:0}
+.spread-call .share-card .share-custom-symbol{color:inherit;font-size:clamp(16px,2.15vw,34px);margin:0}
+.spread-call .share-card:hover,.spread-call .share-card:focus-visible{background:rgba(25,19,16,.88);border-color:rgba(255,220,0,.6)}
+.spread-call .spread-notification{min-height:3.7vw;min-width:20.7vw;padding:.85vw 1.6vw;font:800 clamp(8px,1.01vw,16px)/1.15 var(--body-font);letter-spacing:.15em;border-radius:1px}
+@media(max-width:800px){
+ .spread-call.share-section{padding:48px 7% 42px;background-position:center}
+ .spread-call h2{font-size:clamp(36px,6vw,56px);margin-bottom:28px}
+ .spread-call .share-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:24px}
+ .spread-call .share-card{min-height:72px;gap:8px;padding:10px 5px;font-size:9px}
+ .spread-call .share-card img{width:22px;height:22px}
+ .spread-call .spread-notification{min-width:210px;min-height:40px;padding:12px 18px;font-size:10px}
+}
+@media(max-width:560px){
+ .spread-call.share-section{padding:42px 6% 38px}
+ .spread-call .share-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .spread-call .share-grid:not(.share-grid-extra) .share-card:last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 10px)/2)}
+ .spread-call .share-card{min-height:76px;font-size:10px}
+}
