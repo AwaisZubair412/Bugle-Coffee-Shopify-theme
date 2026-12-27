@@ -1,0 +1,15 @@
+{%- comment -%}
+  Reusable Heritage photo frame. The image and double outline are independent.
+  An uploaded image takes precedence over the article image, then the local fallback.
+{%- endcomment -%}
+{%- assign frame_image = photo | default: article_image -%}
+<div class="heritage-reference-frame heritage-reference-frame--{{ frame_variant | default: 'name' }}">
+  <div class="heritage-frame-photo">
+    {%- if frame_image != blank -%}
+      {%- assign frame_alt = frame_image.alt | default: alt_text -%}
+      {{ frame_image | image_url: width: 1200 | image_tag: widths: '320, 480, 640, 800, 1000, 1200', sizes: '(max-width: 520px) 82vw, 35vw', loading: 'lazy', alt: frame_alt }}
+    {%- else -%}
+      <img class="heritage-frame-fallback" src="{{ fallback_asset | asset_url }}" alt="{{ alt_text | escape }}" loading="lazy">
+    {%- endif -%}
+  </div>
+</div>
