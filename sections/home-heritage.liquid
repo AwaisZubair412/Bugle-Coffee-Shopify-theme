@@ -1,13 +1,14 @@
 {%- assign home_blog = blogs['home'] -%}
-{%- assign home_article = nil -%}
-{%- assign elk_article = nil -%}
+{%- comment -%}A manually selected article overrides automatic matching, regardless of its blog or tags.{%- endcomment -%}
+{%- assign home_article = section.settings.mountain_article -%}
+{%- assign elk_article = section.settings.elk_article -%}
 {%- for article in home_blog.articles -%}
-  {%- assign title_key = article.title | handleize -%}
-  {%- if article.tags contains 'home-elk' or title_key contains 'the-bugle-is-their-call' -%}
+  {%- if article.tags contains 'home-elk' -%}
     {%- if elk_article == blank -%}{%- assign elk_article = article -%}{%- endif -%}
-  {%- elsif home_article == blank -%}
+  {%- elsif article.tags contains 'home-mountain' and home_article == blank -%}
     {%- assign home_article = article -%}
   {%- endif -%}
+  {%- if home_article != blank and elk_article != blank -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 <section class="mountains" style="--photo:url('{{ 'mountains.jpg' | asset_url }}')">
   <div>
@@ -53,7 +54,27 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Both banners use the Home blog (handle: home). Tag the elk banner post home-elk (or use a title beginning The Bugle Is Their Call). Its title and excerpt are displayed with Learn More linking to the full article. The mountain banner uses the latest other post. Both original backgrounds are retained."
+      "content": "Automatic matching: publish posts in the Home blog (handle: home) with one section tag: home-mountain or home-elk. Each banner displays the latest visible post with its tag. An article selected below takes priority regardless of tags or blog. Leave the selection empty to restore automatic matching."
+    },
+    {
+      "type": "header",
+      "content": "Mountain banner"
+    },
+    {
+      "type": "article",
+      "id": "mountain_article",
+      "label": "Mountain article (optional)",
+      "info": "Automatic tag: home-mountain. Select an article here to override the tag."
+    },
+    {
+      "type": "header",
+      "content": "Elk banner"
+    },
+    {
+      "type": "article",
+      "id": "elk_article",
+      "label": "Elk article (optional)",
+      "info": "Automatic tag: home-elk. Select an article here to override the tag."
     }
   ],
   "presets": [{"name": "Home Heritage"}]
