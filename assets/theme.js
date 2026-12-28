@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Shopify Forms owns the submit button inside an open shadow root. Apply only
+// Shopify Forms renders its controls inside an open shadow root. Apply only
 // visual styles there; Shopify still handles consent, validation and submission.
 (() => {
   const wrapperSelector = '.news-shopify-forms';
@@ -23,8 +23,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const styledRoots = new WeakSet();
   const watchedWrappers = new WeakSet();
   const pendingHosts = new WeakSet();
-  const styleSelector = 'style[data-bugle-news-submit]';
-  const buttonCSS = `
+  const styleSelector = 'style[data-bugle-news-style]';
+  const formCSS = `
+    :host {
+      --bugle-form-text: clamp(16px, 1.23vw, 20px);
+      --bugle-form-heading: clamp(18px, 1.35vw, 22px);
+      --bugle-form-small: clamp(13px, 1vw, 16px);
+      --bugle-form-font: var(--body-font, "Bugle Inter", Arial, sans-serif);
+      font-family: var(--bugle-form-font);
+      font-size: var(--bugle-form-text);
+      line-height: 1.5;
+    }
+    form, form :is(div, span, p, label, legend, fieldset, a),
+    :is(input, textarea, select, option), p {
+      font-family: var(--bugle-form-font) !important;
+      font-size: var(--bugle-form-text) !important;
+      line-height: 1.5;
+    }
+    :is(h1, h2, h3, h4, h5, h6) {
+      font-family: var(--bugle-form-font) !important;
+      font-size: var(--bugle-form-heading) !important;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    :is(legend, [role="group"] > label) {
+      font-weight: 500;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select {
+      min-height: 48px;
+    }
+    input::placeholder, textarea::placeholder {
+      font-family: var(--bugle-form-font) !important;
+      font-size: var(--bugle-form-text) !important;
+    }
+    input:is([type="checkbox"], [type="radio"]) {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+    }
+    :is(small, [data-testid="form-disclaimer"], [data-testid="form-disclaimer"] *) {
+      font-family: var(--bugle-form-font) !important;
+      font-size: var(--bugle-form-small) !important;
+      line-height: 1.5;
+    }
     button[type="submit"][data-testid="btn-form-submit"] {
       background: var(--yellow, linear-gradient(105deg, #ffeb00 0%, #f79316 50%, #ffed00 100%));
       color: #171411;
@@ -41,6 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
     button[type="submit"][data-testid="btn-form-submit"]:focus-visible {
       outline: 3px solid #ffdb00;
       outline-offset: 4px;
+    }
+    button[type="submit"][data-testid="btn-form-submit"] :is(span, div) {
+      font: inherit !important;
     }
     @media (max-width: 800px) {
       button[type="submit"][data-testid="btn-form-submit"] { padding: 9px 12px; }
@@ -69,8 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const ensureStyle = () => {
       if (root.querySelector(styleSelector)) return;
       const style = document.createElement('style');
-      style.setAttribute('data-bugle-news-submit', '');
-      style.textContent = buttonCSS;
+      style.setAttribute('data-bugle-news-style', '');
+      style.textContent = formCSS;
       root.appendChild(style);
     };
     ensureStyle();
