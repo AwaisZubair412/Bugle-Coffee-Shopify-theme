@@ -1,5 +1,14 @@
 {%- assign home_blog = blogs['home'] -%}
-{%- assign home_article = home_blog.articles.first -%}
+{%- assign home_article = nil -%}
+{%- assign elk_article = nil -%}
+{%- for article in home_blog.articles -%}
+  {%- assign title_key = article.title | handleize -%}
+  {%- if article.tags contains 'home-elk' or title_key contains 'the-bugle-is-their-call' -%}
+    {%- if elk_article == blank -%}{%- assign elk_article = article -%}{%- endif -%}
+  {%- elsif home_article == blank -%}
+    {%- assign home_article = article -%}
+  {%- endif -%}
+{%- endfor -%}
 <section class="mountains" style="--photo:url('{{ 'mountains.jpg' | asset_url }}')">
   <div>
     {% if home_article != blank %}
@@ -12,14 +21,39 @@
     {% endif %}
   </div>
 </section>
-<section class="elk-feature" style="--photo:url('{{ 'elk-calling.jpg' | asset_url }}')"><div><h2>THE BUGLE IS<br>THEIR CALL.<br><span class="gold">THEY ARE OUR<br>CALLING.</span></h2><p>AMERICA'S GO-TO-GRIND AND GIFT TO THE WILDLIFE AND WILD LANDS YOU LOVE. TOGETHER, WE WILL NEVER TURN OUR BACKS ON THE NORTH AMERICAN WILDERNESS AND THE MAJESTIC WILD LIVES WOVEN THROUGH IT.</p><a class="btn outline" href="{% render 'bugle-page-url', destination: 'heritage' %}">LEARN MORE</a></div></section>
+<section class="elk-feature" style="--photo:url('{{ 'elk-calling.jpg' | asset_url }}')">
+  <div>
+    {% if elk_article != blank %}
+      {%- assign title_words = elk_article.title | strip | split: ' ' -%}
+      {%- assign word_count = title_words.size -%}
+      {%- assign first_count = word_count | plus: 1 | divided_by: 2 -%}
+      {%- if word_count > 1 -%}
+        {%- assign title_first = title_words | slice: 0, first_count | join: ' ' -%}
+        {%- assign title_gold = title_words | slice: first_count, word_count | join: ' ' -%}
+        <h2>{{ title_first | escape }}<br><span class="gold">{{ title_gold | escape }}</span></h2>
+      {%- else -%}
+        <h2><span class="gold">{{ elk_article.title | escape }}</span></h2>
+      {%- endif -%}
+      {%- assign elk_summary = elk_article.excerpt | strip_html | strip -%}
+      {%- if elk_summary == blank -%}
+        {%- assign elk_summary = elk_article.content | strip_html | strip | truncate: 250 -%}
+      {%- endif -%}
+      {% if elk_summary != blank %}<p>{{ elk_summary | escape_once }}</p>{% endif %}
+      <a class="btn outline" href="{{ elk_article.url | escape }}">LEARN MORE</a>
+    {% else %}
+      <h2>THE BUGLE IS<br>THEIR CALL.<br><span class="gold">THEY ARE OUR<br>CALLING.</span></h2>
+      <p>AMERICA'S GO-TO-GRIND AND GIFT TO THE WILDLIFE AND WILD LANDS YOU LOVE. TOGETHER, WE WILL NEVER TURN OUR BACKS ON THE NORTH AMERICAN WILDERNESS AND THE MAJESTIC WILD LIVES WOVEN THROUGH IT.</p>
+      <a class="btn outline" href="{% render 'bugle-page-url', destination: 'heritage' %}">LEARN MORE</a>
+    {% endif %}
+  </div>
+</section>
 {% schema %}
 {
   "name": "Home Heritage",
   "settings": [
     {
       "type": "paragraph",
-      "content": "The mountain banner automatically displays the latest visible post from the Home blog (handle: home). Use its excerpt for the banner text and its full content for the Read More article. The original mountain background is retained."
+      "content": "Both banners use the Home blog (handle: home). Tag the elk banner post home-elk (or use a title beginning The Bugle Is Their Call). Its title and excerpt are displayed with Learn More linking to the full article. The mountain banner uses the latest other post. Both original backgrounds are retained."
     }
   ],
   "presets": [{"name": "Home Heritage"}]
