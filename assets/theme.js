@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
       --bugle-form-text: clamp(16px, 1.23vw, 20px);
       --bugle-form-heading: clamp(18px, 1.35vw, 22px);
       --bugle-form-small: clamp(13px, 1vw, 16px);
+      --bugle-form-gap: clamp(14px, 1.2vw, 20px);
       --bugle-form-font: var(--body-font, "Bugle Inter", Arial, sans-serif);
       font-family: var(--bugle-form-font);
       font-size: var(--bugle-form-text);
@@ -48,6 +49,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     :is(legend, [role="group"] > label) {
       font-weight: 500;
+    }
+    /* Space the form rows, including apps that nest fields in a wrapper. */
+    form,
+    form :is(div, fieldset):has(> :is(div, label, fieldset) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea)):has(> :is(div, label, fieldset) ~ :is(div, label, fieldset) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea)) {
+      row-gap: var(--bugle-form-gap) !important;
+    }
+    /* Keep the checkbox columns intact, while opening up each option row. */
+    form label:has(input:is([type="checkbox"], [type="radio"])),
+    form input:is([type="checkbox"], [type="radio"]) + label {
+      padding-block: 4px;
+    }
+    form :is(fieldset, [role="group"]):has(input:is([type="checkbox"], [type="radio"])) {
+      margin-block: 6px;
+      row-gap: 8px;
+    }
+    form legend {
+      margin-bottom: 8px;
     }
     input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select {
       min-height: 48px;
@@ -75,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       text-transform: uppercase;
       min-height: max(44px, 4.15vw);
       padding: .55vw 1vw;
+      margin-top: 8px;
       border: 0;
       border-radius: 0;
       align-items: center;
