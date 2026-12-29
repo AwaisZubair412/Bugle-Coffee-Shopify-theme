@@ -1,2 +1,16 @@
-<section class="newsletter"><h3>STAY UPDATED ON OUR LATEST<br>BREWS AND WILDLIFE<br>CONSERVATION EFFORTS.</h3>{% form 'customer' %}<input type="hidden" name="contact[tags]" value="newsletter"><label for="NewsletterEmail">EMAIL ADDRESS</label><div><input id="NewsletterEmail" type="email" name="contact[email]" placeholder="you@example.com" required><button class="btn dark">SUBSCRIBE</button></div>{% if form.posted_successfully? %}<p>Thank you for subscribing.</p>{% endif %}{{ form.errors | default_errors }}{% endform %}</section>
+{%- assign newsletter_form_id = 'NewsletterForm-' | append: section.id -%}
+{%- assign newsletter_email_id = 'NewsletterEmail-' | append: section.id -%}
+<section class="newsletter">
+  <h3>STAY UPDATED ON OUR LATEST<br>BREWS AND WILDLIFE<br>CONSERVATION EFFORTS.</h3>
+  {% form 'customer', id: newsletter_form_id, class: 'newsletter-form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <label for="{{ newsletter_email_id }}">EMAIL ADDRESS</label>
+    <div class="newsletter-field-row">
+      <input id="{{ newsletter_email_id }}" type="email" name="contact[email]" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" class="btn dark">SUBSCRIBE</button>
+    </div>
+    {% if form.posted_successfully? %}<p class="newsletter-status" role="status">Thank you for subscribing.</p>{% endif %}
+    {{ form.errors | default_errors }}
+  {% endform %}
+</section>
 {% schema %}{"name": "Newsletter", "settings": [], "presets": [{"name": "Newsletter"}]}{% endschema %}

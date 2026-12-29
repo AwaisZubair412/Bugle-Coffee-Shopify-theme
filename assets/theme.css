@@ -484,6 +484,24 @@ h1.gold,h2.gold,h3.gold,.gold{background:var(--yellow);background-clip:text;-web
 .heritage-stories .heritage-pagination .current{background:#e8b72d;color:#171412}
 .heritage-stories .heritage-empty-message{padding:35px;text-align:center}
 
+/* Shop newsletter strip, matched to the PDF. Shopify's default contact-form
+   class must not inherit the dark Contact Us panel or transparent inputs. */
+.newsletter{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:5%;min-height:22.4vw;padding:5.8vw 8%;align-items:center}
+.newsletter h3{font:700 clamp(18px,2.27vw,34px)/1.42 var(--body-font);color:#16130e;letter-spacing:-.025em;margin:0}
+.newsletter form,.newsletter .newsletter-form{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#16130e}
+.newsletter form label{display:block;margin:0 0 1.75vw;padding:0;font:700 clamp(10px,1.25vw,16px)/1.2 var(--body-font);letter-spacing:.18em;color:#16130e}
+.newsletter form .newsletter-field-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(4px,.45vw,8px);align-items:stretch}
+.newsletter form input[type=email]{width:100%;min-width:0;min-height:clamp(44px,4.65vw,68px);margin:0;padding:0 clamp(10px,1vw,16px);border:2px solid #16130e;border-radius:0;background:#fff;color:#16130e;font:400 clamp(14px,1.5vw,20px)/1.2 var(--body-font);box-shadow:none}
+.newsletter form input[type=email]::placeholder{color:#595959;opacity:1}
+.newsletter form .btn{min-width:clamp(105px,11.6vw,170px);margin:0;padding:0 14px;border:1px solid #16130e;border-radius:0;background:#16130e;color:white;font:600 clamp(12px,1.2vw,16px)/1 var(--body-font);letter-spacing:.025em}
+.newsletter form .newsletter-status,.newsletter form .errors{margin:10px 0 0;color:#16130e;font:500 14px/1.5 var(--body-font)}
+@media(max-width:800px){
+ .newsletter{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding:36px 7%}
+ .newsletter h3{font-size:clamp(19px,4.5vw,30px);line-height:1.35}
+ .newsletter form label{margin-bottom:10px;font-size:12px}
+ .newsletter form input[type=email],.newsletter form .btn{min-height:48px}
+}
+
 /* Shopify-native legal pages: keep policy content editable in Settings > Policies. */
 #MainContent:has(.shopify-policy__container){background:#191512;min-height:65vh}
 #MainContent .shopify-policy__container{width:min(90%,1100px);max-width:none;min-height:60vh;margin:0 auto;padding:clamp(44px,6vw,92px) 0 clamp(52px,7vw,100px);color:var(--body)}
